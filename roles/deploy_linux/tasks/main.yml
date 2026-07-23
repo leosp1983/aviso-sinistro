@@ -1,0 +1,9 @@
+- copy:
+    src: /tmp/path1/
+    dest: /tmp/path2
+    force: yes
+    owner: root
+    group: root
+    remote_src: yes
+  become: yes
+  become_method: sudo

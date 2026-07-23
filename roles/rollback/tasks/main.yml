@@ -1,0 +1,11 @@
+- win_copy:
+    src: E:\backup\{{ date }}\
+    dest: E:\WebServices\aviso-sinistro
+    remote_src: yes
+
+- win_service:
+    name: "{{ item }}"
+    start_mode: auto
+    state: restarted
+  with_items:
+    - "World Wide Web Publishing Service"

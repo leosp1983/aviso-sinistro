@@ -1,0 +1,43 @@
+---
+- hosts: windows:!linux
+  gather_facts: no
+  vars:
+    ansible_connection: winrm
+    ansible_winrm_server_cert_validation: ignore
+
+  tasks:
+
+  # - name: Backup da pasta E:\WebServices\aviso-sinistro
+  #   include_role:
+  #     name: backup_win
+  #   when: publicacao == "deploy"
+
+  - name: download do zip 
+    include_role:
+      name: download
+    when: publicacao == "deploy"
+
+  - name: deploy do pacote 
+    include_role:
+      name: deploy_win
+    when: publicacao == "deploy"
+
+  # - name: download do zip 
+  #   include_role:
+  #     name: rollback
+  #   when: publicacao == "rollback"
+
+# - hosts: linux:!windows
+#   gather_facts: no
+
+#   tasks:
+
+#   - name: Backup da pasta E:\WebServices\aviso-sinistro
+#     include_role:
+#       name: backup_linux
+#     when: publicacao == "deploy"
+
+#   - name: Backup da pasta E:\WebServices\aviso-sinistro
+#     include_role:
+#       name: deploy_linux
+#     when: publicacao == "deploy"

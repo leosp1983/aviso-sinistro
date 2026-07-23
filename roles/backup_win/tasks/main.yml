@@ -1,0 +1,20 @@
+- win_shell: Get-Date -Format "dd-MM-yyyy"
+  register: data
+
+- win_file:
+    path: E:\backup\{{data.stdout_lines[0]}}
+    state: directory
+
+- win_copy:
+    src: E:\WebServices\aviso-sinistro\{{item}}
+    dest: E:\backup\{{data.stdout_lines[0]}}\{{item}}
+    remote_src: yes
+  with_items:
+   - bin
+   - Content
+   - Views
+   - ApplicationInsights.config
+   - favicon.ico
+   - Global.asax
+   - packages.config
+   - Web.config

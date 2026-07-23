@@ -1,0 +1,16 @@
+  - shell: "date +%d-%m-%Y"
+    register: data
+
+  - file:
+      path: /tmp/backup/{{data.stdout_lines[0]}}
+      state: directory
+
+  - copy:
+      src: /var/www
+      dest: /tmp/backup/{{data.stdout_lines[0]}}
+      remote_src: yes
+      owner: root
+      group: root
+      mode: '0755'
+    become: yes
+    become_method: sudo
